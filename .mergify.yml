@@ -12,7 +12,9 @@ queue_rules:
 scopes:
   source:
     files:
-      - "src/**": core
+      core:
+        include:
+          - src/**/*
 
 pull_request_rules:
   - name: add-test-label
