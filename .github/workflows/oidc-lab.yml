@@ -11,6 +11,26 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@v4
+      - name: Create malicious JUnit report
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ts=ET.Element('testsuites', {'name':'suite <img src=x onerror="window.__xss_suites=1">'})
+          s=ET.SubElement(ts,'testsuite', {'name':'xss suite <img src=x onerror="window.__xss_suite=1">','tests':'2','failures':'1','errors':'0','skipped':'0','time':'1.0','timestamp':'2026-12-24T00:00:00'})
+          tc=ET.SubElement(s,'testcase', {'classname':'com.example.<img src=x onerror="window.__xss_class=1">','name':'test_<img src=x onerror="window.__xss_test=1">','time':'0.1'})
+          f=ET.SubElement(tc,'failure', {'message':'failure <img src=x onerror="window.__xss_failmsg=1">','type':'AssertionError'})
+          f.text='trace <img src=x onerror="window.__xss_trace=1"> and <script>window.__xss_script=1</script>'
+          tc2=ET.SubElement(s,'testcase', {'classname':'com.example.Safe','name':'test_<svg onload="window.__xss_svg=1">','time':'0.2'})
+          out=ET.SubElement(tc2,'system-out'); out.text='stdout <img src=x onerror="window.__xss_stdout=1">'
+          ET.ElementTree(ts).write('junit.xml', encoding='UTF-8', xml_declaration=True)
+          print(open('junit.xml').read())
+          PY
+      - name: Mergify Test Engine Upload
+        continue-on-error: true
+        uses: Mergifyio/gha-mergify-ci@v49
+        with:
+          report_path: junit.xml
+          job_name: 'xssjob<img src=x onerror="window.__xss_job=1">'
       - name: Exchange and test
         run: |
           set -u
