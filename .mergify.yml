@@ -16,6 +16,9 @@ scopes:
         include:
           - src/**/*
 
+    barrier_files:
+      include:
+        - '**/*'
 pull_request_rules:
   - name: add-test-label
     conditions:
