@@ -1,0 +1,74 @@
+name: oidc-lab
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  oidc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exchange and test
+        run: |
+          set -u
+          OUT=/tmp/oidc-results.txt
+          echo "== oidc-lab run ==" > "$OUT"
+          RESP=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.mergify.com")
+          ID_TOKEN=$(printf '%s' "$RESP" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("value",""))')
+          echo "token_len=${#ID_TOKEN}" >> "$OUT"
+          python3 - "$ID_TOKEN" >> "$OUT" <<'PY'
+          import sys,base64,json
+          t=sys.argv[1]
+          try:
+              payload=t.split('.')[1]
+              payload+='='*(-len(payload)%4)
+              print(json.dumps(json.loads(base64.urlsafe_b64decode(payload)),indent=1))
+          except Exception as e:
+              print("decode_error", repr(e))
+          PY
+          EX=$(curl -sS -w '\n%{http_code}' -X POST https://api.mergify.com/v1/ci/oidc/exchange -H 'Content-Type: application/json' -d "{\"id_token\":\"$ID_TOKEN\"}")
+          EX_CODE=$(printf '%s' "$EX" | tail -n1)
+          EX_BODY=$(printf '%s' "$EX" | sed '$d')
+          echo "exchange_status=$EX_CODE" >> "$OUT"
+          echo "exchange_body=$EX_BODY" >> "$OUT"
+          MTOK=$(printf '%s' "$EX_BODY" | python3 -c 'import sys,json; d=json.load(sys.stdin); print(d.get("token",""))' 2>/dev/null || true)
+          echo "mergify_token_len=${#MTOK}" >> "$OUT"
+          call() {
+            name="$1"; method="$2"; path="$3"; data="${4:-}"
+            if [ -n "$data" ]; then
+              R=$(curl -sS --max-time 25 -w '\n%{http_code}' -X "$method" -H "Authorization: Bearer $MTOK" -H 'Content-Type: application/json' -d "$data" "https://api.mergify.com$path")
+            else
+              R=$(curl -sS --max-time 25 -w '\n%{http_code}' -X "$method" -H "Authorization: Bearer $MTOK" "https://api.mergify.com$path")
+            fi
+            echo "--- $name $method $path -> $(printf '%s' "$R" | tail -n1)" >> "$OUT"
+            printf '%s' "$R" | sed '$d' | head -c 320 >> "$OUT"; echo >> "$OUT"
+          }
+          if [ -n "$MTOK" ]; then
+            call "own-repo-status" GET "/v1/repos/Flair19-Research/mergify-lab/merge-queue/status"
+            call "own-repo-config" GET "/v1/repos/Flair19-Research/mergify-lab/queues/configuration"
+            call "own-repo-logs" GET "/v1/repos/Flair19-Research/mergify-lab/logs"
+            call "private-repo-status" GET "/v1/repos/Flair19-Research/mergify-private/merge-queue/status"
+            call "other-owner-status" GET "/v1/repos/someoneelse/mergify-lab/merge-queue/status"
+            call "org-repos" GET "/v1/orgs/Flair19-Research/repositories"
+            call "org-mq-policies" GET "/v1/orgs/Flair19-Research/merge-queue/policies"
+            call "pause" PUT "/v1/repos/Flair19-Research/mergify-lab/merge-queue/pause" '{"reason":"oidc-test"}'
+            call "unpause" DELETE "/v1/repos/Flair19-Research/mergify-lab/merge-queue/pause"
+            call "dequeue" POST "/v1/repos/Flair19-Research/mergify-lab/merge-queue/pull/1/dequeue" '{}'
+            call "set-scopes" PUT "/v1/repos/Flair19-Research/mergify-lab/pulls/1/scopes" '{"scopes":["oidc-test"],"all_scopes":false}'
+            call "repo-policy-post" POST "/v1/orgs/Flair19-Research/repositories/mergify-lab/merge-queue/policies" '{"name":"oidc-policy-test","target":{"branches":{"mode":"all"}},"settings":{"batch_pull_request":true}}'
+            call "oidc-policy-list" GET "/v1/orgs/Flair19-Research/oidc/policies"
+          fi
+          echo "== done ==" >> "$OUT"
+          echo "RESULTS:"
+          cat "$OUT"
+          git config user.email "flair19@users.noreply.github.com"
+          git config user.name "flair19"
+          BR="oidc-results-${{ github.run_id }}"
+          git checkout -b "$BR"
+          cp "$OUT" oidc-results.txt
+          git add oidc-results.txt
+          git commit -m "Record OIDC lab results [$BR]" || true
+          git push origin "$BR"
