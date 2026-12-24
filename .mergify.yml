@@ -1,0 +1,24 @@
+merge_queue:
+  max_parallel_checks: 2
+
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = ci
+    merge_method: squash
+
+scopes:
+  source:
+    files:
+      - "src/**": core
+
+pull_request_rules:
+  - name: add-test-label
+    conditions:
+      - base = main
+    actions:
+      label:
+        add:
+          - test-label
