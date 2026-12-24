@@ -1,0 +1,39 @@
+== oidc-lab run ==
+token_len=1962
+{
+ "actor": "flair19",
+ "actor_id": "200475413",
+ "aud": "https://api.mergify.com",
+ "base_ref": "",
+ "check_run_id": "159196982113",
+ "event_name": "push",
+ "exp": 1798088150,
+ "head_ref": "",
+ "iat": 1798087850,
+ "iss": "https://token.actions.githubusercontent.com",
+ "job_workflow_ref": "Flair19-Research/mergify-lab/.github/workflows/oidc-lab.yml@refs/heads/main",
+ "job_workflow_sha": "21f9bca1c913c917e27e906ee71d375655799e20",
+ "jti": "bb4a6be1-1790-49fd-8144-6086b6ed8328",
+ "nbf": 1798087550,
+ "ref": "refs/heads/main",
+ "ref_protected": "false",
+ "ref_type": "branch",
+ "repository": "Flair19-Research/mergify-lab",
+ "repository_id": "1509296071",
+ "repository_owner": "Flair19-Research",
+ "repository_owner_id": "372921416",
+ "repository_visibility": "public",
+ "run_attempt": "1",
+ "run_id": "51512491353",
+ "run_number": "2",
+ "runner_environment": "github-hosted",
+ "sha": "21f9bca1c913c917e27e906ee71d375655799e20",
+ "sub": "repo:Flair19-Research@372921416/mergify-lab@1509296071:ref:refs/heads/main",
+ "workflow": "oidc-lab",
+ "workflow_ref": "Flair19-Research/mergify-lab/.github/workflows/oidc-lab.yml@refs/heads/main",
+ "workflow_sha": "21f9bca1c913c917e27e906ee71d375655799e20"
+}
+exchange_status=403
+exchange_body={"detail":"No trust policy of Flair19-Research matches this job: workflow Flair19-Research/mergify-lab/.github/workflows/oidc-lab.yml@refs/heads/main, event push, base branch main, environment none. An organization admin of Flair19-Research can allow it with a trust policy, or the job can set MERGIFY_TOKEN to an application key instead. Either must give the job `ci_reporting: write` to upload test results, and for another request the permission Mergify names when it refuses it. The exchange report lists it as exchange 838961a7-aec7-4992-a024-7bca01f0e3d9, with the line of each policy that refused it: https://dashboard.mergify.com/orgs/Flair19-Research/settings/ci-authentication/exchanges?exchange=838961a7-aec7-4992-a024-7bca01f0e3d9","error_code":"CI_ID_TOKEN_NO_MATCHING_TRUST_POLICY"}
+mergify_token_len=0
+== done ==
