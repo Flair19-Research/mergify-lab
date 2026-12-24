@@ -1,0 +1,41 @@
+== oidc-lab run ==
+token_len=2063
+{
+ "actor": "flair19",
+ "actor_id": "200475413",
+ "aud": "https://example.com",
+ "base_ref": "",
+ "check_run_id": "159198151697",
+ "environment": "production",
+ "environment_node_id": "EN_kwDOWfYHx88AAAAHcd6WBA",
+ "event_name": "push",
+ "exp": 1798088305,
+ "head_ref": "",
+ "iat": 1798088005,
+ "iss": "https://token.actions.githubusercontent.com",
+ "job_workflow_ref": "Flair19-Research/mergify-lab/.github/workflows/oidc-lab.yml@refs/heads/main",
+ "job_workflow_sha": "93b1833f866e2145aedec42fc1c5a030293d8de5",
+ "jti": "dc12849c-1ac9-4b63-868d-f279630a04b8",
+ "nbf": 1798087705,
+ "ref": "refs/heads/main",
+ "ref_protected": "false",
+ "ref_type": "branch",
+ "repository": "Flair19-Research/mergify-lab",
+ "repository_id": "1509296071",
+ "repository_owner": "Flair19-Research",
+ "repository_owner_id": "372921416",
+ "repository_visibility": "public",
+ "run_attempt": "1",
+ "run_id": "51512849526",
+ "run_number": "4",
+ "runner_environment": "github-hosted",
+ "sha": "93b1833f866e2145aedec42fc1c5a030293d8de5",
+ "sub": "repo:Flair19-Research@372921416/mergify-lab@1509296071:environment:production",
+ "workflow": "oidc-lab",
+ "workflow_ref": "Flair19-Research/mergify-lab/.github/workflows/oidc-lab.yml@refs/heads/main",
+ "workflow_sha": "93b1833f866e2145aedec42fc1c5a030293d8de5"
+}
+exchange_status=403
+exchange_body={"detail":"The ID token was issued for another audience. Request it from GitHub Actions with the audience `https://api.mergify.com`.","error_code":"CI_ID_TOKEN_AUDIENCE_REFUSED"}
+mergify_token_len=0
+== done ==
