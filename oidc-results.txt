@@ -1,0 +1,72 @@
+== oidc-lab run ==
+token_len=2068
+{
+ "actor": "flair19",
+ "actor_id": "200475413",
+ "aud": "https://api.mergify.com",
+ "base_ref": "",
+ "check_run_id": "159198526674",
+ "environment": "production",
+ "environment_node_id": "EN_kwDOWfYHx88AAAAHcd6WBA",
+ "event_name": "push",
+ "exp": 1798088355,
+ "head_ref": "",
+ "iat": 1798088055,
+ "iss": "https://token.actions.githubusercontent.com",
+ "job_workflow_ref": "Flair19-Research/mergify-lab/.github/workflows/oidc-lab.yml@refs/heads/main",
+ "job_workflow_sha": "9eebb7d13adabf2cccb704ba963737ad3e3000f7",
+ "jti": "04b75c9b-a6bc-47c4-b9b9-e62418850ec1",
+ "nbf": 1798087755,
+ "ref": "refs/heads/main",
+ "ref_protected": "false",
+ "ref_type": "branch",
+ "repository": "Flair19-Research/mergify-lab",
+ "repository_id": "1509296071",
+ "repository_owner": "Flair19-Research",
+ "repository_owner_id": "372921416",
+ "repository_visibility": "public",
+ "run_attempt": "1",
+ "run_id": "51512964408",
+ "run_number": "5",
+ "runner_environment": "github-hosted",
+ "sha": "9eebb7d13adabf2cccb704ba963737ad3e3000f7",
+ "sub": "repo:Flair19-Research@372921416/mergify-lab@1509296071:environment:production",
+ "workflow": "oidc-lab",
+ "workflow_ref": "Flair19-Research/mergify-lab/.github/workflows/oidc-lab.yml@refs/heads/main",
+ "workflow_sha": "9eebb7d13adabf2cccb704ba963737ad3e3000f7"
+}
+exchange_status=200
+exchange_body={"token":"mrt_eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJvd25lcl9pZCI6MzcyOTIxNDE2LCJyZXBvc2l0b3J5X2lkIjoxNTA5Mjk2MDcxLCJyZWYiOiJyZWZzL2hlYWRzL21haW4iLCJldmVudCI6InB1c2giLCJydW5faWQiOjUxNTEyOTY0NDA4LCJydW5fYXR0ZW1wdCI6MSwic2hhIjoiOWVlYmI3ZDEzYWRhYmYyY2NjYjcwNGJhOTYzNzM3YWQzZTMwMDBmNyIsInBlcm1pc3Npb25zIjp7ImNvbmZpZ3VyYXRpb24iOiJyZWFkIn0sImV4cCI6MTc5ODA5MTY1Nn0.bJwE01fh5cbN-Ugw79cXA2y726mBEGftt89R9AJSEV0","expires_in":3600}
+mergify_token_len=392
+--- own-repo-status GET /v1/repos/Flair19-Research/mergify-lab/merge-queue/status -> 403
+{"detail":"This Mergify OIDC CI token does not grant `merge_queue: read`, which this request needs. An organization admin can grant it to the job in a trust policy, or the job can use an application key that holds it.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"merge_queue","access":"read"}]}
+
+--- own-repo-config GET /v1/repos/Flair19-Research/mergify-lab/queues/configuration -> 403
+{"detail":"This Mergify OIDC CI token does not grant `merge_queue: read`, which this request needs. An organization admin can grant it to the job in a trust policy, or the job can use an application key that holds it.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"merge_queue","access":"read"}]}
+
+--- own-repo-logs GET /v1/repos/Flair19-Research/mergify-lab/logs -> 403
+{"detail":"This Mergify OIDC CI token does not grant `activity_log: read`, which this request needs. An organization admin can grant it to the job in a trust policy, or the job can use an application key that holds it.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"activity_log","access":"read"}]
+--- private-repo-status GET /v1/repos/Flair19-Research/mergify-private/merge-queue/status -> 403
+{"detail":"This Mergify OIDC CI token has expired, or does not reach the repository this request names. Exchange a new ID token for one once it expires; to reach another repository than the job's own, the job can use an application key.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"merge_queue",
+--- other-owner-status GET /v1/repos/someoneelse/mergify-lab/merge-queue/status -> 403
+{"detail":"This Mergify OIDC CI token has expired, or does not reach the repository this request names. Exchange a new ID token for one once it expires; to reach another repository than the job's own, the job can use an application key.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"merge_queue",
+--- org-repos GET /v1/orgs/Flair19-Research/repositories -> 403
+{"detail":"A Mergify OIDC CI token reaches only the repository it was issued for, and this request names none: make it with an application key instead.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":null}
+
+--- org-mq-policies GET /v1/orgs/Flair19-Research/merge-queue/policies -> 403
+{"detail":"A Mergify OIDC CI token reaches only the repository it was issued for, and this request names none: make it with an application key instead.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":null}
+
+--- pause PUT /v1/repos/Flair19-Research/mergify-lab/merge-queue/pause -> 403
+{"detail":"This Mergify OIDC CI token does not grant `merge_queue_pause: write`, which this request needs. An organization admin can grant it to the job in a trust policy, or the job can use an application key that holds it.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"merge_queue_pause","acces
+--- unpause DELETE /v1/repos/Flair19-Research/mergify-lab/merge-queue/pause -> 403
+{"detail":"This Mergify OIDC CI token does not grant `merge_queue_pause: write`, which this request needs. An organization admin can grant it to the job in a trust policy, or the job can use an application key that holds it.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"merge_queue_pause","acces
+--- dequeue POST /v1/repos/Flair19-Research/mergify-lab/merge-queue/pull/1/dequeue -> 403
+{"detail":"This Mergify OIDC CI token does not grant `merge_queue: write`, which this request needs. An organization admin can grant it to the job in a trust policy, or the job can use an application key that holds it.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"merge_queue","access":"write"}]
+--- set-scopes PUT /v1/repos/Flair19-Research/mergify-lab/pulls/1/scopes -> 403
+{"detail":"This Mergify OIDC CI token does not grant `ci_reporting: write`, which this request needs. An organization admin can grant it to the job in a trust policy, or the job can use an application key that holds it.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"ci_reporting","access":"write"
+--- repo-policy-post POST /v1/orgs/Flair19-Research/repositories/mergify-lab/merge-queue/policies -> 403
+{"detail":"This Mergify OIDC CI token does not grant `merge_queue_settings: write`, which this request needs. An organization admin can grant it to the job in a trust policy, or the job can use an application key that holds it.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":[{"resource":"merge_queue_settings",
+--- oidc-policy-list GET /v1/orgs/Flair19-Research/oidc/policies -> 403
+{"detail":"A Mergify OIDC CI token reaches only the repository it was issued for, and this request names none: make it with an application key instead.","error_code":"CI_TOKEN_REFUSED","accepted_permissions":null}
+
+== done ==
